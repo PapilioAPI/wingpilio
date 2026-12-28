@@ -1,53 +1,33 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PapilioAPI/papilio-wings/main/assets/banner-dark.svg">
-    <img src="https://raw.githubusercontent.com/PapilioAPI/papilio-wings/main/assets/banner-light.svg" width="540" alt="Papilio Wings">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+    <img src="assets/banner-light.svg" width="540" alt="Wings">
   </picture>
-  <h1>Papilio Wings</h1>
-  <p dir="auto">پرس‌وجو، ترکیب مجموعه‌ها و آماده‌سازی کلیدها برای داده‌های درون حافظه</p>
-  <p>
-    <a href="CHANGELOG.md"><img alt="Development version 0.1.0" src="https://img.shields.io/badge/development-0.1.0-B6573B"></a>
-    <img alt="Python 3.11 through 3.14" src="https://img.shields.io/badge/python-3.11%E2%80%933.14-B6573B">
-    <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-B6573B"></a>
-    <a href="https://t.me/papilio_framework"><img alt="Papilio on Telegram" src="https://img.shields.io/badge/Telegram-Papilio-229ED9"></a>
-  </p>
-
-[English](README.md) · [راهنما](docs/README.md) · [تغییرات](CHANGELOG.md) · [مشارکت](CONTRIBUTING.md)
-
+  <h1>Wings</h1>
 </div>
 
-<div dir="rtl">
+[English](README.md) · [راهنما](docs/README.md) · [معماری](ARCHITECTURE.md) · [مشارکت](CONTRIBUTING.md) · [امنیت](SECURITY.md) · [MIT](LICENSE)
 
-## نصب
+کوئری‌های تنبل روی داده‌های حافظه، آماده‌سازی کلیدها و اجرای بومی گروه‌بندی و اتصال.
 
-این نسخه در حال توسعه است. برای نصب از روی کد، دستور زیر را در ریشهٔ مخزن اجرا کنید.
+عملیات را به‌شکل تنبل ترکیب کنید و نتیجه را در زمان نیاز بخوانید. ساخت بخش بومی از سورس به کامپایلر C نیاز دارد.
 
-مخزن [Tools](https://github.com/PapilioAPI/papilio-tools) را کنار Wings قرار دهید. برای ساخت افزونه به کامپایلر C11 نیاز دارید. [روش نصب فقط با پایتون](docs/wings.md#install-from-source) هم در راهنما آمده است.
+## نصب از سورس
+
+نسخهٔ توسعه • پایتون >=3.11. در محیط مجازی و از ریشهٔ مخزن اجرا کنید.
 
 ```sh
-python -m pip install ../papilio-tools .
+python -m pip install "papilio-helpers @ git+https://github.com/PapilioAPI/papilio-helpers.git@main" .
 ```
 
-## شروع سریع
+وابستگی‌های خانواده از شاخهٔ اصلی دریافت می‌شوند. برای نصب تکرارپذیر، شناسهٔ کامیت را جایگزین `main` کنید.
+
+## نمونه
 
 ```python
-import papilio_wings as wings
+from wings import query
 
-values = wings.query([3, 1, 2, 2])
-assert values.where(lambda n: n > 1).order_by().to_list() == [2, 2, 3]
+assert list(query([1, 2, 3]).take(2)) == [1, 2]
 ```
 
-## راهنماها
-
-| بخش | کاربرد |
-| --- | --- |
-| [Query](docs/wings.md) | پالایش و تبدیل اشیای پایتون |
-| [Prepare](docs/wings.md) | استفادهٔ مجدد از کلیدهای محاسبه‌شده در پرس‌وجوها |
-| [Join](docs/wings.md) | اتصال رکوردها و خواندن تدریجی نتیجه از هستهٔ C |
-| [LINQ](docs/wings-linq.md) | یافتن معادل پایتونی عملگرهای LINQ |
-
-## مجوز
-
-[MIT](LICENSE)
-
-</div>
+[راهنمای استفاده و تنظیمات](docs/README.md) · [GitHub Issues](https://github.com/PapilioAPI/wingpilio/issues)

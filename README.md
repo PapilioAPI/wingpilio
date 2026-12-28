@@ -1,49 +1,33 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PapilioAPI/papilio-wings/main/assets/banner-dark.svg">
-    <img src="https://raw.githubusercontent.com/PapilioAPI/papilio-wings/main/assets/banner-light.svg" width="540" alt="Papilio Wings">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+    <img src="assets/banner-light.svg" width="540" alt="Wings">
   </picture>
-  <h1>Papilio Wings</h1>
-  <p dir="auto">Typed queries, joins and prepared keys for in-memory collections.</p>
-  <p>
-    <a href="CHANGELOG.md"><img alt="Development version 0.1.0" src="https://img.shields.io/badge/development-0.1.0-B6573B"></a>
-    <img alt="Python 3.11 through 3.14" src="https://img.shields.io/badge/python-3.11%E2%80%933.14-B6573B">
-    <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-B6573B"></a>
-    <a href="https://t.me/papilio_framework"><img alt="Papilio on Telegram" src="https://img.shields.io/badge/Telegram-Papilio-229ED9"></a>
-  </p>
-
-[فارسی](README.fa.md) · [Guides](docs/README.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
-
+  <h1>Wings</h1>
 </div>
 
-## Installation
+[فارسی](README.fa.md) · [Guides](docs/README.md) · [Architecture](ARCHITECTURE.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT](LICENSE)
 
-This development version is available from source. Run the command from the repository root.
+Compose lazy in-memory queries, prepare keys and run native grouping, joins and lookups.
 
-Clone [Tools](https://github.com/PapilioAPI/papilio-tools) beside Wings. Use a C11 compiler for native operations or follow the [Python-only instructions](docs/wings.md#install-from-source).
+Compose lazy operations and consume them when the result is needed. A source build of the native code requires a C toolchain.
+
+## Install from source
+
+Development build • Python >=3.11. Run in a virtual environment from the repository root.
 
 ```sh
-python -m pip install ../papilio-tools .
+python -m pip install "papilio-helpers @ git+https://github.com/PapilioAPI/papilio-helpers.git@main" .
 ```
 
-## Quick start
+Git installs the related packages from their main branches. Pin each reference to a commit for reproducible builds.
+
+## Example
 
 ```python
-import papilio_wings as wings
+from wings import query
 
-values = wings.query([3, 1, 2, 2])
-assert values.where(lambda n: n > 1).order_by().to_list() == [2, 2, 3]
+assert list(query([1, 2, 3]).take(2)) == [1, 2]
 ```
 
-## Guides
-
-| Module | Use |
-| --- | --- |
-| [Query](docs/wings.md) | Filter and project ordinary Python objects. |
-| [Prepare](docs/wings.md) | Reuse selected keys across repeated queries. |
-| [Join](docs/wings.md) | Match records and read matching pairs on demand. |
-| [LINQ](docs/wings-linq.md) | Find the matching Python operator for a LINQ query. |
-
-## License
-
-[MIT](LICENSE)
+[Usage and configuration](docs/README.md) · [GitHub Issues](https://github.com/PapilioAPI/wingpilio/issues)

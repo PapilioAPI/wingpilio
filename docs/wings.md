@@ -1,13 +1,15 @@
 # Wings
 
+> Development checkout · [Install from source](../README.md#install-from-source) first. Use the matching checkout for any Papilio package named in the examples.
+
 Wings composes typed in-memory queries over ordinary Python values. Object
 queries use the base package. They need no schema, record conversion,
 database connection, or ORM integration.
 
 ## Install from source
 
-Check out [Tools](https://github.com/PapilioAPI/papilio-tools) next to Wings.
-Run `python -m pip install ../papilio-tools .` in Wings with a C11 compiler.
+Check out [Tools](https://github.com/PapilioAPI/papilio-helpers) next to Wings.
+Run `python -m pip install ../papilio-helpers .` in Wings with a C11 compiler.
 For the Python implementation alone, install Tools first and run
 `python -m pip install . -Cwheel.cmake=false -Cwheel.py-api=py3`.
 
@@ -18,7 +20,7 @@ Save this as `orders.py` and run `python orders.py` from outside the checkout.
 ```python
 from dataclasses import dataclass
 
-import papilio_wings as wings
+import wings as wings
 
 
 @dataclass(frozen=True)
@@ -142,7 +144,7 @@ Native integer sums fall back to Python if they overflow their native width.
 ```python
 from array import array
 
-import papilio_wings as wings
+import wings as wings
 
 values = memoryview(array("q", [3, 1, 3, 2]))
 query = wings.query(values)
