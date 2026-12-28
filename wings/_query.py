@@ -11,7 +11,7 @@ from random import shuffle as shuffle_items
 from statistics import mean
 from typing import TYPE_CHECKING, Generic, Literal, TypeGuard, TypeVar, cast, overload
 
-from papilio_tools import seq
+from papilio_helpers import seq
 
 from ._iterops import skip_tail, take_tail
 from ._packed import JoinOp, Packed, SetOp

@@ -5,7 +5,7 @@ from typing import assert_type
 
 import pytest
 
-import papilio_wings as wings
+import wings as wings
 
 
 @dataclass(frozen=True, slots=True)

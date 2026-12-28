@@ -10,7 +10,7 @@ from typing import Callable, assert_type, cast
 
 import pytest
 
-import papilio_wings as wings
+import wings as wings
 
 
 @dataclass(frozen=True)
@@ -130,13 +130,13 @@ def test_lookup_runtime_cast_and_three_way_zip() -> None:
 
 
 @pytest.mark.skipif(
-    find_spec("papilio_wings._native") is None,
+    find_spec("wings._native") is None,
     reason="Wings native extension is not installed",
 )
 def test_sets_and_extremes_dispatch_to_the_prepared_kernels(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    native = import_module("papilio_wings._native")
+    native = import_module("wings._native")
     visited: set[str] = set()
 
     def watch(name: str) -> None:

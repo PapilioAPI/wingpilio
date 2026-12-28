@@ -110,9 +110,9 @@ class Core(Protocol):
 def load() -> Core | None:
     try:
         # The source-only build uses the same query API without the extension.
-        module = import_module("papilio_wings._native")
+        module = import_module("wings._native")
     except ModuleNotFoundError as error:
-        if error.name != "papilio_wings._native":
+        if error.name != "wings._native":
             raise
         return None
     return cast(Core, module)

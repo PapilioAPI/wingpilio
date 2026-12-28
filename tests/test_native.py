@@ -6,10 +6,10 @@ from sys import modules
 
 import pytest
 
-import papilio_wings as wings
+import wings as wings
 
 pytestmark = pytest.mark.skipif(
-    find_spec("papilio_wings._native") is None,
+    find_spec("wings._native") is None,
     reason="Wings native extension is not installed",
 )
 
@@ -19,7 +19,7 @@ def test_packed_query_composes_native_results_without_copying_input() -> None:
     buffer: memoryview[int] = memoryview(base)
     query = wings.query(buffer)
     selection = query.distinct().order_by(descending=True)
-    assert "papilio_wings._native" in modules
+    assert "wings._native" in modules
     assert selection.to_list() == [3, 2, 1]
     assert [group.items for group in query.order_by().group_by()] == [
         (1,),

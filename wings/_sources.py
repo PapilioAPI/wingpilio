@@ -6,7 +6,7 @@ from itertools import repeat as repeats
 from sys import maxsize
 from typing import Never, Protocol, Self, TypeVar
 
-from papilio_tools.seq import Seq
+from papilio_helpers.seq import Seq
 
 from ._query import Query
 

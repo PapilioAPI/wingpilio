@@ -3,25 +3,25 @@ requires = ["scikit-build-core>=1.0,<2"]
 build-backend = "scikit_build_core.build"
 
 [project]
-name = "papilio-wings"
-version = "0.1.0"
+name = "wings"
+version = "0.1.0.dev0"
 description = "Lazy queries, prepared keys and native in-memory operations"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE"]
-dependencies = ["papilio-tools>=0.1.0,<0.2"]
+dependencies = ["papilio-helpers==0.1.0.dev0"]
 
 [project.urls]
-Homepage = "https://github.com/PapilioAPI/papilio-wings"
-Documentation = "https://github.com/PapilioAPI/papilio-wings/tree/main/docs"
-Issues = "https://github.com/PapilioAPI/papilio-wings/issues"
+Source = "https://github.com/PapilioAPI/wingpilio"
+Documentation = "https://github.com/PapilioAPI/wingpilio/tree/main/docs"
+Issues = "https://github.com/PapilioAPI/wingpilio/issues"
 
 [tool.scikit-build]
 cmake.version = ">=3.26"
 wheel.py-api = "cp311"
-wheel.packages = ["src/papilio_wings"]
-sdist.include = ["CMakeLists.txt", "native/**", "bindings/**", "src/**", "docs/**", "assets/**", "tests/**", "*.md", "LICENSE"]
+wheel.packages = ["wings"]
+sdist.include = ["CMakeLists.txt", "native/**", "bindings/**", "wings/**", "docs/**", "assets/**", "tests/**", "*.md", "LICENSE"]
 
 [dependency-groups]
 test = ["pytest>=9,<10"]
@@ -29,6 +29,7 @@ dev = [{ include-group = "test" }, "ruff>=0.15,<1", "pyright>=1.1.390,<2"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts = "--import-mode=importlib"
 
 [tool.ruff]
 target-version = "py311"
@@ -37,6 +38,6 @@ target-version = "py311"
 select = ["E", "F", "I"]
 
 [tool.pyright]
-include = ["src", "tests"]
+include = ["wings", "tests"]
 pythonVersion = "3.11"
 typeCheckingMode = "strict"

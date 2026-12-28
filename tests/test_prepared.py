@@ -6,7 +6,7 @@ from typing import assert_type, cast
 
 import pytest
 
-import papilio_wings as wings
+import wings as wings
 
 
 @dataclass(slots=True)
@@ -119,13 +119,13 @@ def test_composite_joins_use_cached_values_and_preserve_rows() -> None:
 
 
 @pytest.mark.skipif(
-    find_spec("papilio_wings._native") is None,
+    find_spec("wings._native") is None,
     reason="Wings native extension is not installed",
 )
 def test_native_prepared_queries_execute_the_multicolumn_kernels(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    native = import_module("papilio_wings._native")
+    native = import_module("wings._native")
     visited: set[str] = set()
 
     def watch(name: str) -> None:

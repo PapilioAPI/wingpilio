@@ -4,7 +4,7 @@ from collections.abc import Callable, Generator, Iterable, Iterator
 from itertools import chain
 from typing import Literal, TypeVar
 
-from papilio_tools.seq import Seq
+from papilio_helpers.seq import Seq
 
 from ._packed import ROW_FORMAT, JoinOp, SetOp
 from ._prepared import Plan
