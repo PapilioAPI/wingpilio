@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-labelledby="papilio-title">
-  <title id="papilio-title">papilio-wings</title>
+  <title id="papilio-title">wings</title>
   <defs>
     <linearGradient id="family" x1="0" x2="0" y1="0" y2="100%">
       <stop stop-color="#ffffff"/><stop offset="1" stop-color="#d0dbe0"/>
@@ -7,11 +7,11 @@
     <linearGradient id="word-family" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="23">
       <stop stop-color="#ffffff"/><stop offset="1" stop-color="#d0dbe0"/>
     </linearGradient>
-    <linearGradient id="wings" x1="0" x2="100%" y1="100%" y2="0">
-      <stop stop-color="#47f9bb"/><stop offset="1" stop-color="#54cbff"/>
+    <linearGradient id="accent" x1="0" x2="100%" y1="100%" y2="0">
+      <stop stop-color="#7795e9"/><stop offset="1" stop-color="#bfa3f0"/>
     </linearGradient>
-    <linearGradient id="word-wings" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="23">
-      <stop stop-color="#47f9bb"/><stop offset="1" stop-color="#54cbff"/>
+    <linearGradient id="word-accent" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="23">
+      <stop stop-color="#7795e9"/><stop offset="1" stop-color="#bfa3f0"/>
     </linearGradient>
   </defs>
   <g fill="url(#family)">
@@ -20,25 +20,15 @@
     <path d="M226 246c22-21 62-34 96-14 40 23 43 82 12 135-48-29-92-67-108-102-3-7-3-14 0-19Z"/>
     <path d="M227 238c7-32 19-56 49-72 37-19 74-24 110-44-11 48-40 76-84 89-23 7-51 9-75 27Z"/>
   </g>
-  <path d="M227 190c-1-38 17-70 54-95 40-27 90-44 152-72-6 44-31 81-71 101-26 13-54 21-83 34-21 9-38 19-52 32Z" fill="url(#wings)"/>
+  <path d="M227 190c-1-38 17-70 54-95 40-27 90-44 152-72-6 44-31 81-71 101-26 13-54 21-83 34-21 9-38 19-52 32Z" fill="url(#accent)"/>
   <g transform="translate(331 105) rotate(-23)" fill="none" stroke="#145941" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M-15 9Q-14 -10 17 -16Q12 6 -15 9ZM-15 9L5 -6M-18 17Q-1 16 6 9"/>
+    <path d="M-14 -8Q-4 -8 0 8Q6 -8 15 -13Q13 7 0 13Q-13 9 -14 -8Z"/>
   </g>
-  <g transform="translate(426 150.1) scale(4.1564)" fill="none" stroke-width="4.65" stroke-linecap="round" stroke-linejoin="round">
-    <g transform="translate(0)" stroke="url(#word-family)"><circle cx="8.2" cy="12.4" r="5.6"/><path d="M2.6 12.4v11.2"/></g>
-    <g transform="translate(17)" stroke="url(#word-family)"><circle cx="8.2" cy="12.4" r="5.6"/><path d="M13.8 7v11"/></g>
-    <g transform="translate(34)" stroke="url(#word-family)"><circle cx="8.2" cy="12.4" r="5.6"/><path d="M2.6 12.4v11.2"/></g>
-    <g transform="translate(51)" stroke="url(#word-family)"><path d="M3.3 8v10m0-16v.2"/></g>
-    <g transform="translate(58)" stroke="url(#word-family)"><path d="M3.3 1v17"/></g>
-    <g transform="translate(65)" stroke="url(#word-family)"><path d="M3.3 8v10m0-16v.2"/></g>
-    <g transform="translate(72)" stroke="url(#word-family)"><circle cx="8.2" cy="12.4" r="5.6"/></g>
-    <g transform="translate(89)" stroke="url(#word-family)"><path d="M2.2 12.4h5.1"/></g>
-    <g stroke="url(#word-wings)">
-      <path transform="translate(101)" d="M1.5 7L6 18L11 7.5L16 18L20.5 7"/>
-      <path transform="translate(123)" d="M3.3 8V18M3.3 2V2.2"/>
-      <path transform="translate(130)" d="M2.6 18V7M2.6 12.2a5.5 5.5 0 0 1 11 0V18"/>
-      <path transform="translate(147)" d="M14 12.4a5.6 5.6 0 1 1-11.2 0a5.6 5.6 0 1 1 11.2 0M14 7V18Q14 24 8 24Q5 24 3 22"/>
-      <path transform="translate(164)" d="M12 8C8 5 2 7 3 10C4 13 13 11 13 15C13 18 7 19 2 17"/>
-    </g>
+  <g transform="translate(431 135.2) scale(5.4000)" fill="none" stroke-width="4.65" stroke-linecap="round" stroke-linejoin="round">
+    <path transform="translate(0)" stroke="url(#word-accent)" d="M1.5 7L6 18L11 7.5L16 18L20.5 7"/>
+    <path transform="translate(24)" stroke="url(#word-accent)" d="M3.3 8V18M3.3 2V2.2"/>
+    <path transform="translate(31)" stroke="url(#word-accent)" d="M2.6 18V7M2.6 12.2a5.5 5.5 0 0 1 11 0V18"/>
+    <path transform="translate(48)" stroke="url(#word-accent)" d="M14 12.4a5.6 5.6 0 1 1-11.2 0a5.6 5.6 0 1 1 11.2 0M14 7V18Q14 24 8 24Q5 24 3 22"/>
+    <path transform="translate(65)" stroke="url(#word-accent)" d="M12 8C8 5 2 7 3 10C4 13 13 11 13 15C13 18 7 19 2 17"/>
   </g>
 </svg>
