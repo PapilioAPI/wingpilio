@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.0
 
 Compose lazy in-memory queries, prepare keys and run native grouping, joins and lookups.
 

@@ -3,14 +3,14 @@ requires = ["scikit-build-core>=1.0,<2"]
 build-backend = "scikit_build_core.build"
 
 [project]
-name = "wings"
-version = "0.1.0.dev0"
+name = "wingpilio"
+version = "0.1.0"
 description = "Lazy queries, prepared keys and native in-memory operations"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE"]
-dependencies = ["papilio-helpers==0.1.0.dev0"]
+dependencies = ["papilio-helpers==0.1.0"]
 
 [project.urls]
 Source = "https://github.com/PapilioAPI/wingpilio"
@@ -41,3 +41,14 @@ select = ["E", "F", "I"]
 include = ["wings", "tests"]
 pythonVersion = "3.11"
 typeCheckingMode = "strict"
+
+[tool.flow]
+python = ["3.11", "3.13", "3.14"]
+systems = ["linux", "macos", "windows"]
+
+[tool.cibuildwheel]
+build = "cp311-*"
+skip = "*-musllinux*"
+archs = ["native"]
+test-requires = ["pytest>=9,<10"]
+test-command = "python -m pytest -q {project}/tests"
