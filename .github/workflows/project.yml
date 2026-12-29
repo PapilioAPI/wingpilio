@@ -1,0 +1,16 @@
+name: Project
+on:
+  pull_request:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  project:
+    uses: PapilioAPI/papilio-flow/.github/workflows/project.yml@main
+    with:
+      systems: '["ubuntu-latest", "ubuntu-24.04-arm", "macos-latest", "windows-latest"]'
+    secrets:
+      pypi-token: ${{ secrets.PYPI_TOKEN }}
