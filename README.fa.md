@@ -1,35 +1,81 @@
-<div align="center">
+<div align="center" dir="rtl">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-    <img src="assets/banner-light.svg" width="1120" alt="Wings">
+    <img src="assets/banner-light.svg" width="540" alt="Wings">
   </picture>
   <h1>Wings</h1>
+  <p dir="ltr">
+    <a href="https://github.com/PapilioAPI/wingpilio/blob/main/CHANGELOG.md"><img alt="Repository version 0.1.0" src="https://img.shields.io/badge/version-0.1.0-2458B8"></a>
+    <a href="https://pypi.org/project/wingpilio/"><img alt="PyPI" src="https://img.shields.io/pypi/v/wingpilio?color=2458B8"></a>
+    <a href="https://t.me/papilio_framework"><img alt="Papilio Telegram channel" src="https://img.shields.io/badge/Telegram-Papilio-26A5E4?logo=telegram&amp;logoColor=white"></a>
+    <a href="https://pypi.org/project/wingpilio/"><img alt="Python 3.11+" src="https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&amp;logoColor=white"></a>
+    <a href="https://github.com/PapilioAPI/wingpilio/blob/main/LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-7C3AED"></a>
+  </p>
+  <p>
+    <a href="https://github.com/PapilioAPI/wingpilio/tree/main/docs">مستندات</a> ·
+    <a href="https://github.com/PapilioAPI/wingpilio/releases">انتشارها</a> ·
+    <a href="https://github.com/PapilioAPI/wingpilio/blob/main/CHANGELOG.md">تغییرات</a> ·
+    <a href="https://github.com/PapilioAPI/wingpilio/blob/main/CONTRIBUTING.md">مشارکت</a> ·
+    <a href="https://github.com/PapilioAPI/wingpilio/issues">گزارش مشکل</a> ·
+    <a href="https://github.com/PapilioAPI/wingpilio/blob/main/README.md">English</a>
+  </p>
 </div>
 
-[English](README.md) · [راهنما](docs/README.md) · [معماری](ARCHITECTURE.md) · [مشارکت](CONTRIBUTING.md) · [امنیت](SECURITY.md) · [MIT](LICENSE)
+<div dir="rtl">
 
 روی داده‌های حافظه کوئری بسازید و گروه‌بندی، اتصال و جست‌وجوی رکوردها را هنگام دریافت نتیجه اجرا کنید. برای ساخت ماژول بومی از سورس به ابزارهای کامپایل C نیاز دارید.
 
-## نصب از کد محلی
+## نصب
 
-پایتون >=3.11 · دستور را از ریشهٔ مخزن در یک محیط مجازی اجرا کنید.
+نام بسته در PyPI برابر `wingpilio` است. در پایتون از `wings` استفاده کنید.
+
+<div dir="ltr">
 
 ```sh
-python -m pip install "papilio-helpers @ git+https://github.com/PapilioAPI/papilio-helpers.git@main" .
+python -m pip install wingpilio
 ```
 
-وابستگی‌های خانواده از شاخهٔ اصلی دریافت می‌شوند. برای نصب تکرارپذیر، شناسهٔ کامیت را جایگزین `main` کنید.
+</div>
 
-## نمونه
+## نمونهٔ استفاده
+
+شناسهٔ سفارش‌های حداقل ۵۰۰ را بگیرید و سفارش‌ها را بر اساس مشتری گروه‌بندی کنید. دو سفارش متعلق به Ada است.
+
+<div dir="ltr">
 
 ```python
-from wings import query
+from dataclasses import dataclass
 
-assert list(query([1, 2, 3]).take(2)) == [1, 2]
+import wings
+
+
+@dataclass(frozen=True)
+class Order:
+    id: int
+    customer: str
+    total: int
+
+
+orders = [Order(1, "Ada", 510), Order(2, "Leo", 200), Order(3, "Ada", 700)]
+large = wings.query(orders).where(lambda order: order.total >= 500)
+ids = large.select(lambda order: order.id)
+groups = large.group_by(lambda order: order.customer)
+print(ids.to_list())
+print([(group.key, len(group)) for group in groups])
 ```
+
+</div>
 
 ## بسته‌های مرتبط
 
 [`numpilio`](https://github.com/PapilioAPI/numpilio) · [`papilio-helpers`](https://github.com/PapilioAPI/papilio-helpers) · [همهٔ بسته‌های Papilio](https://github.com/PapilioAPI/papilio/blob/main/README.fa.md#ابزارهای-اکوسیستم)
 
-[راهنمای استفاده و تنظیمات](docs/README.md) · [GitHub Issues](https://github.com/PapilioAPI/wingpilio/issues)
+## مجوز
+
+کد این پروژه با [مجوز MIT](https://github.com/PapilioAPI/wingpilio/blob/main/LICENSE) منتشر می‌شود.
+
+---
+
+[معماری](https://github.com/PapilioAPI/wingpilio/blob/main/ARCHITECTURE.md) · [مشارکت](https://github.com/PapilioAPI/wingpilio/blob/main/CONTRIBUTING.md) · [امنیت](https://github.com/PapilioAPI/wingpilio/blob/main/SECURITY.md)
+
+</div>
