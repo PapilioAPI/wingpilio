@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0
+## 0.0.1
 
 Compose lazy in-memory queries, prepare keys and run native grouping, joins and lookups.
 
@@ -9,4 +9,4 @@ Compose lazy in-memory queries, prepare keys and run native grouping, joins and 
 
 ## Unreleased
 
-- Prepare the independent 0.1.0 package under PapilioAPI.
+- Prepare the independent 0.0.1 package under PapilioAPI.
